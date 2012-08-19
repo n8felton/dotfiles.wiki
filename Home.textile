@@ -1,3 +1,3 @@
 h1. Easy Download
 
-<pre><code>cd ~ && curl -Lk# https://github.com/n8felton/dotfiles/tarball/master | tar --strip-components 1 -xz</code></pre>
+<pre><code>cd ~ && curl -Lk# https://github.com/n8felton/dotfiles/tarball/master | tar --strip-components 1 -xz | for f in ~/.nano/*.nanorc; do [ "$(grep ${f//$(echo ~)\/.nano\//} ~/.nanorc)" = '' ]&&(echo "include \"$f\"">>~/.nanorc)&&(echo "added $f to ~/.nanorc"); done</code></pre>
